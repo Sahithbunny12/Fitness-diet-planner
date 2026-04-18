@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Planner with Full Body Diagram</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Fitness & Diet Planner</h1>
+        <p>Click a muscle on the diagram to see your plan.</p>
+    </header>
+
+    <main>
+        <div class="diagram-container">
+            <svg class="body-svg" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+              
+              <!-- Layer 1: The visual body outline -->
+              <g id="body-outline">
+                <circle class="body-part" cx="150" cy="70" r="30"/>
+                <path class="body-part" d="M110 100 L190 100 L210 300 L90 300 Z"/>
+                <path class="body-part" d="M110 100 L70 240 L95 245 L125 120 Z"/>
+                <path class="body-part" d="M190 100 L230 240 L205 245 L175 120 Z"/>
+                <path class="body-part" d="M90 300 L70 480 L130 480 L110 300 Z" />
+                <path class="body-part" d="M210 300 L230 480 L170 480 L190 300 Z" />
+              </g>
+              
+              <!-- Layer 2: The clickable muscle groups -->
+              <g id="muscle-hotspots">
+                <!-- Chest -->
+                <path id="chest" class="muscle-group" d="M115 140 h70 v50 h-70 z" />
+                <text x="150" y="170" text-anchor="middle" class="muscle-label">Chest</text>
+            
+                <!-- Biceps -->
+                <path class="muscle-group" data-target="biceps" d="M80 170 h20 v60 h-20 z" />
+                <path class="muscle-group" data-target="biceps" d="M200 170 h20 v60 h-20 z" />
+                <text x="85" y="210" text-anchor="middle" class="muscle-label">Biceps</text>
+
+                <!-- Shoulders -->
+                <path class="muscle-group" data-target="shoulders" d="M110 105 a 35 35 0 0 0 -35 30 l 20 0 a 15 15 0 0 1 15 -20 z" />
+                <path class="muscle-group" data-target="shoulders" d="M190 105 a 35 35 0 0 1 35 30 l -20 0 a 15 15 0 0 0 -15 -20 z" />
+                <text x="215" y="125" text-anchor="middle" class="muscle-label">Shoulders</text>
+
+                <!-- Abs -->
+                <path id="abs" class="muscle-group" d="M120 200 h60 v80 h-60 z" />
+                <text x="150" y="245" text-anchor="middle" class="muscle-label">Abs</text>
+
+                <!-- Quads (Quadriceps) -->
+                <path class="muscle-group" data-target="quads" d="M95 300 h40 l-10 120 h-20 z" />
+                <path class="muscle-group" data-target="quads" d="M165 300 h40 l-10 120 h-20 z" />
+                <text x="120" y="360" text-anchor="middle" class="muscle-label">Quads</text>
+                
+                <!-- Back (Represented as a region on the torso) -->
+                <path id="back" class="muscle-group" d="M125 120 h50 v60 h-50 z" style="fill: rgba(255, 20, 147, 0.4); stroke: deeppink;" />
+                <text x="150" y="100" text-anchor="middle" class="muscle-label" fill="deeppink">Back</text>
+              </g>
+            </svg>
+        </div>
+        
+        <div class="info-container">
+            <div id="info-panel">
+                <h2>Welcome!</h2>
+                <p>Select a muscle group from the diagram to get started.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

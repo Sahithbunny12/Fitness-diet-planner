@@ -1,0 +1,87 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    margin: 0;
+}
+
+header {
+    background-color: #007bff;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+.diagram-container {
+    flex: 1;
+    max-width: 300px;
+    min-width: 250px;
+    text-align: center;
+}
+
+/* Style for the main body shape (not clickable) */
+.body-part {
+    fill: #e0e0e0; /* A very light gray for the background body */
+    stroke: #a0a0a0;
+    stroke-width: 1;
+}
+
+/* Style for the clickable muscle hotspots */
+.muscle-group {
+    fill: rgba(0, 123, 255, 0.4); /* Semi-transparent blue */
+    stroke: #007bff;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: fill 0.2s ease-in-out;
+}
+
+.muscle-group:hover {
+    fill: rgba(255, 69, 0, 0.6); /* Semi-transparent OrangeRed on hover */
+}
+
+/* Style for the text labels on the muscles */
+.muscle-label {
+    font-size: 16px;
+    font-weight: bold;
+    fill: #333;
+    pointer-events: none; /* This makes sure the text doesn't block clicks on the shape behind it */
+}
+
+
+/* --- Info Panel Styling (No changes needed) --- */
+.info-container {
+    flex: 2;
+    max-width: 600px;
+    min-width: 300px;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.exercise-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.exercise-card h4 {
+    margin-top: 0;
+    color: #007bff;
+}
+
+.exercise-card img {
+    max-width: 150px;
+    height: auto;
+    border-radius: 4px;
+    margin-top: 10px;
+}
